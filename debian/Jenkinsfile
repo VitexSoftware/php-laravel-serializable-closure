@@ -2,7 +2,9 @@
 
 // Backport for distros that lack php-laravel-serializable-closure in official repos.
 // Trixie already ships it natively, so we only build for bookworm/jammy/noble.
-String[] distributions = ['debian:bookworm', 'ubuntu:jammy', 'ubuntu:noble']
+String[] distributions = ['debian:bookworm', 'ubuntu:jammy', 'ubuntu:noble',
+            'ubuntu:resolute',
+            'debian:forky',]
 
 String vendor = 'vitexsoftware'
 
@@ -18,6 +20,7 @@ properties([
 node() {
     ansiColor('xterm') {
         stage('SCM Checkout') {
+            sh 'sudo chown -R jenkins:jenkins . 2>/dev/null || true'
             checkout scm
             // Checked out once here; every parallel branch below unstashes
             // this instead of hitting GitHub again, so a wide build matrix
